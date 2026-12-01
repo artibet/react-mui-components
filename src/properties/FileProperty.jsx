@@ -9,6 +9,12 @@ export const FileProperty = ({
   exists = false,
   fileName = null,
   placeholder = 'File',
+  selectButtonTitle = 'Επιλογή',
+  replaceButtonTitle = 'Αντικατάσταση',
+  missingFileMessage = 'Δεν έχει επιλεγεί αρχείο',
+  deleteConfirmationTitle = 'Επιβεβαίωση Διαγραφής',
+  deleteConfirmationMessage = 'Να διαγραφεί το επιλεγμένο αρχείο;',
+  chipRequiredLabel = 'Απαιτείται',
   render = null,
   editable = false,
   required = true,
@@ -99,13 +105,13 @@ export const FileProperty = ({
             {required && !exists ? (
               <Stack direction="row" spacing={1} alignItems="center">
                 <Typography variant="body1" color="error.main" fontWeight={600}>
-                  Δεν έχει επιλεγεί αρχείο
+                  {missingFileMessage}
                 </Typography>
                 <Chip
                   size="small"
                   color="error"
                   variant="soft" // If using MUI Lab or custom theme, otherwise use default
-                  label="Απαιτείται"
+                  label={chipRequiredLabel}
                   icon={<ErrorOutline sx={{ fontSize: '14px !important' }} />}
                   sx={{ fontWeight: 700, height: 22 }}
                 />
@@ -155,7 +161,7 @@ export const FileProperty = ({
                   }}
                 >
                   {
-                    !exists ? 'Επιλογή' : 'Αντικατάσταση'
+                    !exists ? selectButtonTitle : replaceButtonTitle
                   }
                 </Button>
               </Stack>
@@ -177,8 +183,8 @@ export const FileProperty = ({
 
       <ConfirmationDialog
         open={showConfirm}
-        title='Επιβεβαίωση Διαγραφής'
-        message='Να διαγραφεί το επιλεγμένο αρχείο;'
+        title={deleteConfirmationTitle}
+        message={deleteConfirmationMessage}
         onConfirm={handleDelete}
         onCancel={() => setShowConfirm(false)}
       />

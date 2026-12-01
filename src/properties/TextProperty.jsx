@@ -13,6 +13,10 @@ export const TextProperty = ({
   required = true,
   placeholder = '', // When not required and is empty
   modalTitle = 'Επεξεργασία',
+  fillButtonTitle = 'Συμπλήρωση',
+  editButtonTitle = 'Επεξεργασία',
+  missingValueMessage = 'Δεν έχει καταχωρηθεί',
+  chipRequiredLabel = 'Απαιτείται',
   updateUrl = null,
   rows = 5,
   message = null,
@@ -71,13 +75,13 @@ export const TextProperty = ({
             {required && !value ? (
               <Stack direction="row" spacing={1} alignItems="center">
                 <Typography variant="body1" color="error.main" fontWeight={600}>
-                  Δεν έχει καταχωρηθεί
+                  {missingValueMessage}
                 </Typography>
                 <Chip
                   size="small"
                   color="error"
                   variant="soft" // If using MUI Lab or custom theme, otherwise use default
-                  label="Απαιτείται"
+                  label={chipRequiredLabel}
                   icon={<ErrorOutline sx={{ fontSize: '14px !important' }} />}
                   sx={{ fontWeight: 700, height: 22 }}
                 />
@@ -107,7 +111,7 @@ export const TextProperty = ({
                 }}
               >
                 {
-                  !value ? 'Συμπλήρωση' : 'Επεξεργασία'
+                  !value ? fillButtonTitle : editButtonTitle
                 }
               </Button>
             )}

@@ -16,6 +16,10 @@ export const AutocompleteMultiProperty = ({
   required = true,
   placeholder = '',
   modalTitle = 'Επεξεργασία',
+  fillButtonTitle = 'Συμπλήρωση',
+  editButtonTitle = 'Επεξεργασία',
+  missingValueMessage = 'Δεν έχει καταχωρηθεί',
+  chipRequiredLabel = 'Απαιτείται',
   updateUrl = null,
   message = null,
   hasDivider = true
@@ -80,13 +84,13 @@ export const AutocompleteMultiProperty = ({
             {required && (!Array.isArray(value) || !value.length) ? (
               <Stack direction="row" spacing={1} alignItems="center">
                 <Typography variant="body1" color="error.main" fontWeight={600}>
-                  Δεν έχει καταχωρηθεί
+                  {missingValueMessage}
                 </Typography>
                 <Chip
                   size="small"
                   color="error"
                   variant="soft" // If using MUI Lab or custom theme, otherwise use default
-                  label="Απαιτείται"
+                  label={chipRequiredLabel}
                   icon={<ErrorOutline sx={{ fontSize: '14px !important' }} />}
                   sx={{ fontWeight: 700, height: 22 }}
                 />
@@ -116,7 +120,7 @@ export const AutocompleteMultiProperty = ({
                 }}
               >
                 {
-                  (!Array.isArray(value) || !value.length) ? 'Συμπλήρωση' : 'Επεξεργασία'
+                  (!Array.isArray(value) || !value.length) ? fillButtonTitle : editButtonTitle
                 }
               </Button>
             )}
